@@ -1,0 +1,90 @@
+<Window x:Class="EAS.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EAS.UI"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="{DynamicResource MaterialDesignPaper}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="14"
+        TextOptions.TextFormattingMode="Ideal" 
+        TextOptions.TextRenderingMode="Auto"    
+        FontFamily="{materialDesign:MaterialDesignFont}"
+        mc:Ignorable="d"
+        Title="教务管理系统" Height="780" MinHeight="650" Width="1300" MinWidth="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ========== 顶部栏 ========== -->
+        <Border Grid.Row="0" Background="#2E75B6" Height="56">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <materialDesign:PackIcon Grid.Column="0" Kind="School" Margin="15,0,0,0"
+                                         VerticalAlignment="Center" Height="30" Width="30" Foreground="White"/>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Visibility="Collapsed"/>
+                <TextBlock Grid.Column="1" Text="教务管理系统 Educational Administration System"
+                           Foreground="White" VerticalAlignment="Center" Margin="10,0,0,0"
+                           FontSize="18" FontWeight="Medium"/>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                    <TextBlock x:Name="RoleTag" Text="管理员" Foreground="#FFE082" FontSize="12"
+                               VerticalAlignment="Center" Margin="0,0,10,3"/>
+                    <materialDesign:PackIcon Kind="AccountCircle" Height="22" Width="22" Foreground="White"/>
+                    <TextBlock x:Name="UserName" Text="Administrator" Foreground="White" Margin="6,0,12,0"
+                               VerticalAlignment="Center"/>
+                    <Button Content="修改密码" Height="28" Margin="0,0,8,0"
+                            Style="{StaticResource MaterialDesignFlatButton}" Foreground="White"
+                            Click="ChangePassword_OnClick"/>
+                    <Button Content="退出登录" Height="28"
+                            Style="{StaticResource MaterialDesignFlatButton}" Foreground="White"
+                            Click="Logout_OnClick"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ========== 主工作区 ========== -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧菜单 -->
+            <Border Grid.Column="0" Background="#F5F5F5" BorderBrush="#E0E0E0" BorderThickness="0,0,1,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <TreeView x:Name="MenuTree" Margin="0,8" BorderThickness="0"
+                              SelectedItemChanged="MenuTree_SelectedItemChanged">
+                        <TreeView.ItemContainerStyle>
+                            <Style TargetType="TreeViewItem">
+                                <Setter Property="IsExpanded" Value="True"/>
+                                <Setter Property="Padding" Value="4"/>
+                            </Style>
+                        </TreeView.ItemContainerStyle>
+                        <TreeView.ItemTemplate>
+                            <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="{Binding Icon}" Height="18" Width="18"
+                                                             Margin="0,0,6,0" Foreground="#555"/>
+                                    <TextBlock Text="{Binding Title}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </HierarchicalDataTemplate>
+                        </TreeView.ItemTemplate>
+                    </TreeView>
+                </ScrollViewer>
+            </Border>
+
+            <!-- 右侧内容 -->
+            <Grid x:Name="ContentHost" Grid.Column="1" Margin="12"/>
+        </Grid>
+    </Grid>
+</Window>

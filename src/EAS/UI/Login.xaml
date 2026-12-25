@@ -1,0 +1,113 @@
+<Window x:Class="EAS.UI.Login"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="White"
+        TextElement.FontSize="14"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        FontFamily="{materialDesign:MaterialDesignFont}"
+        Title="EAS 教务管理系统"
+        Height="480" Width="780"
+        MinWidth="780" MinHeight="480"
+        WindowStyle="None" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        MouseDown="OnChromeDrag" Loaded="OnReady">
+    <Border BorderBrush="#D5DCE4" BorderThickness="1">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧：品牌区 -->
+            <Border Grid.Column="0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#1B4B78" Offset="0" />
+                        <GradientStop Color="#2E75B6" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel VerticalAlignment="Center" Margin="34,0">
+                    <materialDesign:PackIcon Kind="School" Width="58" Height="58" Foreground="White" />
+                    <TextBlock Text="教务管理系统" FontSize="24" FontWeight="SemiBold"
+                               Foreground="White" Margin="0,20,0,6" />
+                    <TextBlock Text="Educational Administration System" FontSize="11"
+                               Foreground="#C6DDF2" TextWrapping="Wrap" />
+                    <Rectangle Height="1" Fill="#4DFFFFFF" Margin="0,24,0,18" />
+                    <TextBlock Text="选课 · 排课 · 成绩 · 考务 · 学籍"
+                               FontSize="13" Foreground="#DCEBF8" TextWrapping="Wrap" />
+                    <TextBlock Text="学生 / 教师 / 教务管理员 三种身份统一入口"
+                               FontSize="11" Foreground="#B9D3EC" Margin="0,8,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- 右侧：登录区 -->
+            <Grid Grid.Column="1" Background="White">
+                <!-- 右上角窗口按钮 -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                            VerticalAlignment="Top" Margin="0,6,6,0">
+                    <Button x:Name="DbSettingButton" Width="34" Height="34"
+                            Background="Transparent" BorderThickness="0"
+                            Click="OnToggleDbSetting" ToolTip="数据库连接配置">
+                        <materialDesign:PackIcon Kind="Cogs" Width="20" Height="20" Foreground="#8A94A0" />
+                    </Button>
+                    <Button x:Name="ExitButton" Width="34" Height="34"
+                            Background="Transparent" BorderThickness="0"
+                            Click="OnExit" ToolTip="退出">
+                        <materialDesign:PackIcon Kind="Close" Width="20" Height="20" Foreground="#8A94A0" />
+                    </Button>
+                </StackPanel>
+
+                <!-- 登录表单 -->
+                <StackPanel x:Name="SignInPanel" Margin="52,46,52,0" VerticalAlignment="Top">
+                    <TextBlock Text="账号登录" FontSize="22" Foreground="#22303C" />
+                    <TextBlock Text="请使用学号、教师编号或管理员账号登录"
+                               FontSize="12" Foreground="#8A94A0" Margin="0,6,0,26" />
+
+                    <TextBlock Text="账号" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="AccountBox" Height="38" Margin="0,0,0,14"
+                             BorderThickness="1" BorderBrush="#D5DCE4" Padding="10,0"
+                             VerticalContentAlignment="Center" Background="#FBFCFD"
+                             KeyDown="OnFieldEnter" />
+
+                    <TextBlock Text="密码" Style="{StaticResource FieldLabel}" />
+                    <PasswordBox x:Name="SecretBox" Height="38" Margin="0,0,0,14"
+                                 BorderThickness="1" BorderBrush="#D5DCE4" Padding="10,0"
+                                 VerticalContentAlignment="Center" Background="#FBFCFD"
+                                 KeyDown="OnFieldEnter" />
+
+                    <TextBlock Text="身份" Style="{StaticResource FieldLabel}" />
+                    <ComboBox x:Name="RoleCombo" Height="38" Margin="0,0,0,14"
+                              BorderThickness="1" BorderBrush="#D5DCE4" Padding="8,0"
+                              VerticalContentAlignment="Center">
+                        <ComboBoxItem Content="学生" Tag="STUDENT" />
+                        <ComboBoxItem Content="教师" Tag="TEACHER" />
+                        <ComboBoxItem Content="管理员" Tag="ADMIN" />
+                    </ComboBox>
+
+                    <Button x:Name="SubmitButton" Content="登  录" Height="44" Margin="0,10,0,0"
+                            Background="{StaticResource BrandPrimaryBrush}" Foreground="White"
+                            BorderThickness="0" FontSize="15" FontWeight="SemiBold"
+                            Cursor="Hand" Click="OnSignIn" />
+
+                    <TextBlock x:Name="AccountHint" FontSize="11" Foreground="#98A2AE"
+                               TextWrapping="Wrap" Margin="0,16,0,0">
+                        演示账号：admin / 123456（管理员）· T001 / 123456（教师）· 2022010101 / 123456（学生）
+                        <LineBreak />系统以数据库中登记的账号角色为准，所选身份与账号不符时将被拒绝登录
+                    </TextBlock>
+                </StackPanel>
+
+                <!-- 数据库配置面板（点击齿轮后覆盖登录区） -->
+                <Grid x:Name="SettingPanelHost" Background="White" Margin="0,44,0,0"
+                      Visibility="Collapsed" />
+
+                <!-- 底部进度条 -->
+                <ProgressBar x:Name="BusyIndicator" Height="3" IsIndeterminate="False"
+                             VerticalAlignment="Bottom" Foreground="{StaticResource BrandPrimaryBrush}"
+                             BorderThickness="0" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

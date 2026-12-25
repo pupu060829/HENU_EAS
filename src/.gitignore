@@ -1,0 +1,35 @@
+# 构建产物
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.dll
+*.exe
+*.pdb
+*.cache
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# 运行时配置（含数据库地址与口令）
+config/
+*.log
+
+# 本地产出与说明文档（不属于项目源码）
+改动说明.md
+重构说明.md
+备份功能说明.md
+改动清单.diff
+使用说明.txt
+运行说明.docx
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
